@@ -1,0 +1,19 @@
+<h1>Açık pozisyonlar</h1>
+<table>
+  <tr><th>Pozisyon</th><th>Departman</th><th>Aday</th><th>Gecikmiş</th></tr>
+  <% @jobs.each do |job| %>
+    <tr>
+      <td><%= link_to job.title, job %></td>
+      <td><%= job.department %></td>
+      <td><%= job.candidates.size %></td>
+      <td><%= job.candidates.count(&:overdue?) %></td>
+    </tr>
+  <% end %>
+</table>
+
+<h2>Yeni pozisyon</h2>
+<%= form_with model: @job do |f| %>
+  <%= f.text_field :title, placeholder: "Pozisyon adı", required: true %>
+  <%= f.text_field :department, placeholder: "Departman", required: true %>
+  <%= f.submit "Ekle" %>
+<% end %>

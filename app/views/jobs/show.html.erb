@@ -1,0 +1,21 @@
+<h1><%= @job.title %> <small><%= @job.department %></small></h1>
+<table>
+  <tr><th>Aday</th><th>Aşama</th><th>Form</th><th>Ortalama</th><th>Süre</th></tr>
+  <% @candidates.each do |candidate| %>
+    <tr>
+      <td><%= link_to candidate.name, candidate %></td>
+      <td><%= Candidate::LABELS[candidate.stage] %></td>
+      <td><%= candidate.scorecard_template.name %></td>
+      <td><%= candidate.average_score || "-" %></td>
+      <td><% if candidate.overdue? %><span class="late">Gecikti</span><% else %>Zamanında<% end %></td>
+    </tr>
+  <% end %>
+</table>
+
+<h2>Aday ekle</h2>
+<%= form_with url: job_candidates_path(@job), scope: :candidate do |f| %>
+  <%= f.text_field :name, placeholder: "Ad Soyad", required: true %>
+  <%= f.email_field :email, placeholder: "E-posta", required: true %>
+  <%= f.select :scorecard_template_id, @templates.map { |t| [ t.name, t.id ] } %>
+  <%= f.submit "Ekle" %>
+<% end %>

@@ -1,0 +1,12 @@
+<h1>Değerlendirme formları</h1>
+<ul>
+  <% @templates.each do |t| %>
+    <li><strong><%= t.name %></strong>: <%= t.criteria_list.join(", ") %></li>
+  <% end %>
+</ul>
+<h2>Yeni form</h2>
+<%= form_with url: scorecard_templates_path, scope: :scorecard_template do |f| %>
+  <%= f.text_field :name, placeholder: "Form adı", required: true %>
+  <%= f.text_area :criteria, placeholder: "Her satıra bir kriter", required: true, rows: 5 %>
+  <%= f.submit "Ekle" %>
+<% end %>

@@ -1,0 +1,43 @@
+<p><%= link_to "← #{@candidate.job.title}", @candidate.job %></p>
+<h1><%= @candidate.name %> <small><%= @candidate.email %></small></h1>
+<p>Aşama: <strong><%= Candidate::LABELS[@candidate.stage] %></strong>
+  <% if @candidate.overdue? %><span class="late">Gecikti</span><% end %>
+  <% if @candidate.stage == "offer" %>
+    · Teklif son geçerlilik: <%= @candidate.offer_expires_at.strftime("%d.%m.%Y %H:%M") %> UTC
+  <% end %>
+</p>
+
+<div class="actions">
+  <% @candidate.next_stages.each do |stage| %>
+    <%= button_to Candidate::LABELS[stage], move_candidate_path(@candidate, stage: stage) %>
+  <% end %>
+</div>
+
+<h2>Değerlendirme formu</h2>
+<% if @candidate.scorecards.empty? %>
+  <%= form_with url: candidate_path(@candidate), method: :patch, scope: :candidate do |f| %>
+    <%= f.select :scorecard_template_id, @templates.map { |t| [ t.name, t.id ] }, selected: @candidate.scorecard_template_id %>
+    <%= f.submit "Bu adayın formunu değiştir" %>
+  <% end %>
+<% else %>
+  <p><%= @candidate.scorecard_template.name %> (puan girildiği için kilitli)</p>
+<% end %>
+
+<h2>Puan ver</h2>
+<%= form_with url: score_candidate_path(@candidate) do |f| %>
+  <%= f.text_field :interviewer, placeholder: "Mülakatçı", required: true %>
+  <% @candidate.scorecard_template.criteria_list.each do |criterion| %>
+    <label><%= criterion %>
+      <%= select_tag "ratings[#{criterion}]", options_for_select(Scorecard::SCALE.to_a, 3) %>
+    </label>
+  <% end %>
+  <%= f.text_area :note, placeholder: "Not" %>
+  <%= f.submit "Kaydet" %>
+<% end %>
+
+<h2>Girilen puanlar <% if @candidate.average_score %>(ortalama <%= @candidate.average_score %>)<% end %></h2>
+<ul>
+  <% @candidate.scorecards.select(&:persisted?).each do |card| %>
+    <li><strong><%= card.interviewer %></strong>: <%= card.ratings.map { |k, v| "#{k} #{v}" }.join(", ") %> <%= card.note %></li>
+  <% end %>
+</ul>
