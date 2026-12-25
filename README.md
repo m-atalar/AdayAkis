@@ -34,9 +34,11 @@ Kod: [`app/models/candidate.rb`](app/models/candidate.rb), testler: [`test/model
 
 ## Çözülen kullanıcı acısı
 
-Greenhouse için bir kullanıcı, her aday için farklı bir değerlendirme formu (scorecard) seçemediğinden yakınıyor ([G2 yorumları](https://www.g2.com/products/greenhouse/reviews)). Bu yorumu arama sonucunda gördüm, sayfanın kendisinde doğrulayamadım.
+Capterra'daki bir Greenhouse yorumunda, işe alım yöneticilerinden ürünü kullanmanın zorluğu hakkında çok sayıda eleştiri geldiği yazıyor: "we do get quite a lot of critical feedback from hiring managers on how difficult it is to use for them" ([Capterra yorumları](https://www.capterra.com/p/133100/Greenhouse/reviews/)).
 
-AdayAkış'ta form **aday bazında** seçilir ve puan girilene kadar değiştirilebilir. Puan girildikten sonra kilitlenir, böylece eski puanlar anlamını yitirmez.
+AdayAkış'ta yönetici [`/today`](https://adayakis.onrender.com/today) ekranında yalnızca yapması gerekenleri görür: geciken adaylar ve süresi dolmak üzere olan teklifler, tek tıkla aşama değiştirme düğmeleriyle. Aynı liste agent'lar için `/today.json` olarak da sunulur.
+
+Ayrıca değerlendirme formu **aday bazında** seçilir ve puan girilene kadar değiştirilebilir.
 
 ## Çalıştırma
 

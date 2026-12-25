@@ -28,7 +28,7 @@ class CandidatesController < ApplicationController
 
   def move
     @candidate.move_to!(params[:stage])
-    redirect_to @candidate, notice: "Aşama güncellendi"
+    redirect_back_or_to @candidate, notice: "Aşama güncellendi"
   rescue Candidate::InvalidTransition => e
     redirect_to @candidate, alert: e.message
   end

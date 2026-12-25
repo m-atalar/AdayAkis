@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
   root "jobs#index"
+  get "today" => "today#show", as: :today
   resources :jobs, only: %i[show create] do
     resources :candidates, only: :create
   end

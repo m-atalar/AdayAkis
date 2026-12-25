@@ -1,0 +1,24 @@
+<h1>Bugün ne yapmalıyım?</h1>
+
+<% if @overdue.empty? && @expiring.empty? %>
+  <p>Bekleyen iş yok.</p>
+<% end %>
+
+<% [ [ "Geciken adaylar", @overdue ], [ "Süresi dolmak üzere olan teklifler", @expiring ] ].each do |title, list| %>
+  <% next if list.empty? %>
+  <h2><%= title %></h2>
+  <ul>
+    <% list.each do |candidate| %>
+      <li>
+        <%= link_to candidate.name, candidate %> · <%= candidate.job.title %> ·
+        <%= Candidate::LABELS[candidate.stage] %> · <%= candidate.days_waiting %> gündür bekliyor
+        <% if candidate.offer_expires_at %> · son gün <%= candidate.offer_expires_at.strftime("%d.%m.%Y") %><% end %>
+        <% candidate.next_stages.each do |stage| %>
+          <%= button_to Candidate::LABELS[stage], move_candidate_path(candidate), params: { stage: stage } %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+
+<p>Agent'lar için aynı liste: <%= link_to "today.json", today_path(format: :json) %></p>

@@ -9,4 +9,4 @@ job.candidates.create!(name: "Deniz Örnek", email: "deniz@example.com", scoreca
 job.candidates.create!(name: "Ekin Deneme", email: "ekin@example.com", scorecard_template: culture,
                        stage: "screening", stage_changed_at: 9.days.ago)
 job.candidates.create!(name: "Toprak Test", email: "toprak@example.com", scorecard_template: technical,
-                       stage: "offer", offer_expires_at: 5.days.from_now)
+                       stage: "offer", offer_expires_at: 2.days.from_now)
