@@ -28,4 +28,5 @@ test:
 # ensure the database is located in a persisted volume.
 production:
   <<: *default
-  # database: path/to/persistent/storage/production.sqlite3
+  # Render ucretsiz planinda disk kalici degil: veriler her yeniden baslatmada sifirlanir
+  database: storage/production.sqlite3

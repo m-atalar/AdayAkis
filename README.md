@@ -1,24 +1,56 @@
-# README
+# AdayAkış
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+[![test](https://github.com/m-atalar/AdayAkis/actions/workflows/test.yml/badge.svg)](https://github.com/m-atalar/AdayAkis/actions/workflows/test.yml)
 
-Things you may want to cover:
+YZM379 Ruby, Ödev 3: kurumsal bir SaaS'ın ana iş akışı (aort dilimi). İlham kaynağı: **Greenhouse** (işe alım takip sistemi). Marka adı ve logosu uygulamada kullanılmaz.
 
-* Ruby version
+**Aort dilimi:** aday başvurur → ön eleme → mülakat → teklif → işe alım. Her adayda değerlendirme formu ve puanlar tutulur.
 
-* System dependencies
+## Faz 1: Araştırma
 
-* Configuration
+| Soru | Bulgu | Kaynak |
+|---|---|---|
+| Fortune 500 ölçeği (2026) | Toplam gelir 21 trilyon $, toplam piyasa değeri 55 trilyon $ | [Fortune](https://fortune.com/2026/06/19/fortune-500-employment-profits-revenue-hiring-jobs-ai/) |
+| Çalışan sayısı | Toplam 30,5 milyon. Listede 603 çalışanlı şirket de var (BitGo) | aynı yazı |
+| Firma başına SaaS uygulaması | Ortalama şirkette 305 (Fortune 500'e özel değil) | [Zylo 2026](https://zylo.com/blog/saas-statistics) |
+| Yıllık SaaS harcaması | 10.000+ çalışanlı şirketlerde 123,5 – 375,5 milyon $ | aynı yazı |
+| Ödeyen Fortune 500 firması | DoorDash işe alımda Greenhouse kullanıyor | [Greenhouse müşteri hikâyesi](https://www.greenhouse.com/customer-stories/customer-testimonial-lindsay-varney-doordash) |
 
-* Database creation
+Tek tek şirketlerin en küçük ve en büyük değerleme ile çalışan sayısı aralığını kaynaklı olarak bulamadım.
 
-* Database initialization
+## Faz 2: Maliyet tahmini
 
-* How to run the test suite
+- **Ürünün büyüklüğü:** Greenhouse kapalı kaynak, satır sayısı yayımlanmış değil. Kaba tahminim birkaç yüz bin satır: aday takibi, takvim, e-posta, raporlama, API ve yetkilendirme modülleri düşünülerek. Bu ölçülmüş bir değer değil.
+- **Çekirdeği üretmek (tahmin):** bir coding agent aboneliğiyle 2-3 gün.
+- **Gerçekte harcanan:** bu dilim Claude Code ile bir oturumda, birkaç saat içinde üretildi. Token tüketimini ölçmedim.
 
-* Services (job queues, cache servers, search engines, etc.)
+## Zaman kuralları ve durum akışı
 
-* Deployment instructions
+- Teklif 7 gün geçerli. Süresi dolan teklif `expired` olur ve kabul edilemez.
+- Aşama süre sınırı: başvuru 3, ön eleme 5, mülakat 7 gün. Aşılırsa aday "Gecikti" görünür.
+- Aşama atlanamaz. İşe alınan, reddedilen ve süresi dolan adaylar kapalıdır.
 
-* ...
+Kod: [`app/models/candidate.rb`](app/models/candidate.rb), testler: [`test/models/candidate_test.rb`](test/models/candidate_test.rb) (`travel_to`).
+
+## Çözülen kullanıcı acısı
+
+Greenhouse için bir kullanıcı, her aday için farklı bir değerlendirme formu (scorecard) seçemediğinden yakınıyor ([G2 yorumları](https://www.g2.com/products/greenhouse/reviews)). Bu yorumu arama sonucunda gördüm, sayfanın kendisinde doğrulayamadım.
+
+AdayAkış'ta form **aday bazında** seçilir ve puan girilene kadar değiştirilebilir. Puan girildikten sonra kilitlenir, böylece eski puanlar anlamını yitirmez.
+
+## Çalıştırma
+
+```
+bundle install
+bin/rails db:prepare db:seed
+bin/rails server
+bin/rails test
+```
+
+## Yapamadıklarım
+
+- Kullanıcı girişi ve yetkilendirme yok; siteyi açan herkes veri girebilir. Gerçek kişisel veri girilmemeli.
+- Veriler kalıcı değil (ücretsiz sunucu + SQLite): yeniden başlatmada örnek verilere dönülür.
+- E-posta, takvim, özgeçmiş yükleme, raporlama yok.
+- Fortune 500 değerleme ve çalışan aralığı eksik (bkz. Faz 1).
+- Geliştirme bilgisayarında Windows uygulama denetimi Ruby'nin bir dosyasını engellediği için testler yerelde değil, GitHub Actions'ta çalıştırıldı.
